@@ -542,12 +542,12 @@ footer {
   flex: 1;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(300px, 46vw, 500px);
+  min-height: clamp(330px, 54vw, 600px);
 }
 .sea svg {
   display: block;
   width: 100%;
-  height: clamp(300px, 46vw, 500px);
+  height: clamp(330px, 54vw, 600px);
 }
 .rider {
   animation: bob 3.2s ease-in-out infinite;
