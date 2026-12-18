@@ -1,0 +1,566 @@
+/* ---------- Fonts and tokens ---------- */
+@font-face {
+  font-family: 'Rethink Sans';
+  src: url('fonts/rethink-sans.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #17163a;
+  --ink-soft: #4d4b70;
+  --line: #d9d7e6;
+  --accent: #cf2f25;
+  --sky: #d9f1fa;
+  --pink: #ffe9ea;
+  --sun: #fff3cc;
+  --hill: #a9d8c9;
+  --pavement: #e9e7f3;
+  --honest-mint: #bdf7c3;
+  --honest-dark: #1a2925;
+  --gap-columns: clamp(32px, 6vw, 90px);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    1.0625rem/1.55 'Rethink Sans',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.125rem, 5.2vw, 3.25rem);
+  font-weight: 800;
+  max-width: 19ch;
+}
+h2 {
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-weight: 800;
+}
+h3 {
+  font-size: 1.4375rem;
+  font-weight: 700;
+}
+p,
+li {
+  max-width: 64ch;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ---------- Shared pieces ---------- */
+.wrap {
+  width: min(1240px, 100% - max(10vw, 36px));
+  margin-inline: auto;
+}
+.band {
+  padding-block: clamp(48px, 7vw, 96px);
+}
+.band-sun {
+  background: var(--sun);
+}
+.band-pink {
+  background: var(--pink);
+}
+.band-honest {
+  --ink: var(--honest-dark);
+  --accent: var(--honest-dark);
+  background: var(--honest-mint);
+  color: var(--ink);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+.actions a:not(.button),
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.note {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+.symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 10;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.skip-link:focus {
+  top: 12px;
+  color: var(--bg);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--sky);
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 14px;
+}
+.topbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.topbar .brand {
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+.topbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(14px, 2vw, 24px);
+}
+.intro {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(20px, 4vw, 52px);
+}
+.intro p {
+  margin-block: 18px 22px;
+  max-width: 54ch;
+  font-size: 1.125rem;
+}
+
+/* ---------- Street: one house per job ---------- */
+.scene {
+  position: relative;
+  margin-top: clamp(10px, 3vw, 30px);
+  background: linear-gradient(transparent 60%, var(--hill) 60%);
+}
+.backdrop {
+  position: absolute;
+  inset: auto 0 clamp(130px, 15vw, 215px);
+  width: 100%;
+  height: clamp(230px, 32vw, 430px);
+}
+.balloon {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.balloon-far {
+  animation-delay: -7s;
+}
+@keyframes drift {
+  to {
+    transform: translate(18px, -12px);
+  }
+}
+.street {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(112px, 1fr));
+  margin: 0;
+  padding: clamp(60px, 8vw, 110px) 0 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+.street li {
+  display: flex;
+}
+.street a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-decoration: none;
+  color: var(--ink);
+}
+.street a:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--ink);
+}
+.street svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.2s;
+}
+.street a:hover svg,
+.street a:focus-visible svg {
+  transform: translateY(-8px);
+}
+.house-wall {
+  fill: var(--wall);
+}
+.house-roof {
+  fill: #8f8db3;
+}
+.house-gable {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+}
+.house-shade {
+  fill: #17163a;
+  opacity: 0.08;
+}
+.door-leaf {
+  fill: var(--door);
+}
+.glass {
+  fill: #6d86b5;
+}
+.stone {
+  fill: #d9d4e4;
+}
+.sign {
+  min-height: 66px;
+  padding: 10px 6px 14px;
+  background: var(--pavement);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-align: center;
+}
+.sign strong {
+  display: block;
+  color: var(--ink);
+}
+@media (max-width: 1000px) {
+  .sign {
+    min-height: 88px;
+  }
+}
+
+/* ---------- Case studies ---------- */
+.featured,
+.case-studies,
+.articles,
+.about {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px var(--gap-columns);
+}
+.featured .lede {
+  margin-top: 18px;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.featured .text-link {
+  margin-top: 12px;
+}
+.highlights,
+.case-studies article > ul:not(.scope) {
+  padding-left: 1.1em;
+}
+.highlights {
+  align-self: end;
+}
+.highlights li,
+.case-studies article > ul:not(.scope) > li {
+  margin-top: 8px;
+}
+.timeline {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+.timeline li {
+  max-width: none;
+  padding: 16px 18px;
+  background: var(--bg);
+}
+.timeline li:first-child {
+  background: var(--honest-dark);
+  color: var(--honest-mint);
+}
+.timeline strong {
+  display: block;
+  font-size: clamp(1.25rem, 2.6vw, 1.875rem);
+  line-height: 1.15;
+}
+.case-studies {
+  row-gap: 48px;
+}
+.case-studies h2 {
+  font-size: clamp(1.6875rem, 3.2vw, 2.25rem);
+}
+.case-studies article > p {
+  margin-top: 16px;
+}
+.case-studies article > ul:not(.scope) {
+  margin-top: 12px;
+}
+.case-studies .scope-title {
+  margin-top: 24px;
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+.scope {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.scope li {
+  display: flex;
+  align-items: end;
+  min-height: 104px;
+  padding: 14px;
+  background: var(--sky);
+}
+.scope li:nth-child(2) {
+  background: var(--sun);
+}
+.comparison {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  font-weight: 700;
+}
+.comparison div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--sky);
+}
+.comparison div:last-child {
+  background: var(--sun);
+}
+.comparison dd {
+  font-size: 1.5rem;
+}
+
+/* ---------- Projects ---------- */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px clamp(24px, 4vw, 56px);
+  margin-top: 36px;
+}
+.projects article {
+  padding-top: 16px;
+  border-top: 3px solid var(--ink);
+}
+.projects .project-featured {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px var(--gap-columns);
+}
+.projects p {
+  margin-top: 10px;
+}
+.projects .stat {
+  margin-top: 0;
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.projects .tech {
+  color: #4b3b00;
+  font-weight: 500;
+}
+
+/* ---------- Experience ---------- */
+.jobs {
+  margin-top: 32px;
+  padding: 0;
+  list-style: none;
+}
+.job {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 6px 32px;
+  max-width: none;
+  padding-block: 22px;
+  border-top: 1px solid var(--line);
+}
+.job-dates {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+.job .note {
+  margin-top: 4px;
+}
+/* Full-width highlight for the job chosen in the street */
+.job:target {
+  background: var(--sky);
+  box-shadow: 0 0 0 100vmax var(--sky);
+  clip-path: inset(0 -100vmax);
+}
+
+/* ---------- Writing and about ---------- */
+.articles {
+  margin-top: 32px;
+}
+.articles article {
+  padding-top: 16px;
+  border-top: 3px solid var(--ink);
+}
+.articles p {
+  margin-top: 10px;
+}
+.articles time {
+  display: block;
+  margin-top: 8px;
+}
+.about {
+  row-gap: 40px;
+}
+.about p {
+  margin-top: 16px;
+}
+.about dl {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.about dt {
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding-block: clamp(48px, 7vw, 88px) 32px;
+  background: var(--sky);
+}
+.mail {
+  max-width: none;
+  margin-block: 20px 22px;
+  font-size: clamp(1.1875rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.footnote {
+  margin-top: 56px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Small screens and motion ---------- */
+@media (max-width: 480px) {
+  .topbar nav {
+    justify-content: space-between;
+    width: 100%;
+    gap: 0;
+  }
+  .topbar nav a {
+    font-size: 1rem;
+  }
+  .scope li {
+    padding: 10px;
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 800px) {
+  .projects,
+  .projects .project-featured,
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .featured,
+  .case-studies,
+  .articles,
+  .about,
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .balloon {
+    animation: none;
+  }
+  .street svg {
+    transition: none;
+  }
+}
