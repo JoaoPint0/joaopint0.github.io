@@ -150,6 +150,14 @@ a:hover {
   width: 0;
   height: 0;
 }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .skip-link {
   position: absolute;
   left: 16px;
@@ -530,7 +538,7 @@ footer {
   flex-direction: column;
 }
 .lost-code {
-  color: var(--accent);
+  color: #b8281f; /* darker red: 5.3:1 on the sky blue */
   font-size: 1.125rem;
   font-weight: 800;
   letter-spacing: 0.08em;
